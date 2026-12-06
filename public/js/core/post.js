@@ -52,8 +52,8 @@ export async function setQuality(high) {
   requestDraw();
   if (high && !aoPass) {
     try {
-      const { GTAOPass } = await import('three/addons/postprocessing/GTAOPass.js');
-      aoPass = new GTAOPass(scene, camera, innerWidth, innerHeight);
+      const { AOPass } = await import('./ao.js');
+      aoPass = new AOPass(scene, camera, innerWidth, innerHeight);
       aoPass.updateGtaoMaterial({ radius: 3, distanceExponent: 1.5, thickness: 2, scale: 1.2, samples: 16 });
       aoPass.blendIntensity = 0.85;
       composer.insertPass(aoPass, 1);
