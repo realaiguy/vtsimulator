@@ -1,0 +1,225 @@
+#card {
+  left: 14px;
+  bottom: 14px;
+  width: 318px;
+  padding: 13px 15px;
+  display: none;
+}
+#card.show {
+  display: block;
+}
+#card h3 {
+  margin: 0 34px 2px 0;
+  font:
+    600 23px/1.1 'Barlow Semi Condensed',
+    sans-serif;
+}
+#card .meta {
+  color: var(--muted);
+  font-size: 13.5px;
+  margin: 0 0 9px;
+}
+#card dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 3px 12px;
+  margin: 0 0 9px;
+  font-size: 13.5px;
+}
+#card dt {
+  color: var(--muted);
+}
+#card dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+#card a {
+  color: #f2a46a;
+  font-weight: 600;
+  font-size: 13.5px;
+}
+#card .acts {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+#card .acts button {
+  border: 0;
+  background: var(--maroon);
+  border-radius: 8px;
+  padding: 0 12px;
+  min-height: 34px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13.5px;
+}
+#x {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  cursor: pointer;
+  font-size: 21px;
+}
+#x:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+#mini {
+  right: 14px;
+  bottom: 14px;
+  width: 196px;
+  height: 196px;
+  padding: 0;
+  overflow: hidden;
+  cursor: crosshair;
+}
+#mini canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+#credit {
+  position: fixed;
+  z-index: 4;
+  right: 220px;
+  bottom: 14px;
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.82);
+  text-shadow: 0 1px 2px #000;
+  max-width: 340px;
+  text-align: right;
+}
+#cross {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  margin: -3px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.75);
+  z-index: 4;
+  display: none;
+  pointer-events: none;
+}
+#tags {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  overflow: hidden;
+}
+.tg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  white-space: nowrap;
+  font:
+    600 12.5px/1 Barlow,
+    sans-serif;
+  color: #fff;
+  background: rgba(13, 15, 26, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 5px 8px;
+  border-radius: 6px;
+  pointer-events: auto;
+  cursor: pointer;
+  will-change: transform;
+}
+.tg.sel {
+  background: var(--orange);
+  color: #1a1012;
+  border-color: transparent;
+}
+#pad {
+  position: fixed;
+  left: 22px;
+  bottom: 22px;
+  width: 128px;
+  height: 128px;
+  border-radius: 50%;
+  z-index: 6;
+  display: none;
+  background: rgba(13, 15, 26, 0.45);
+  border: 1px solid var(--line);
+  touch-action: none;
+}
+#pad i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 52px;
+  height: 52px;
+  margin: -26px;
+  border-radius: 50%;
+  background: rgba(229, 117, 31, 0.75);
+}
+@media (max-width: 700px) {
+  #panel {
+    left: 8px;
+    right: 8px;
+    top: 8px;
+    width: auto;
+    padding: 11px;
+    gap: 9px;
+  }
+  #panel.min > :not(:first-child):not(#hide):not(.seg) {
+    display: none;
+  }
+  #hide {
+    display: block;
+    position: absolute;
+    top: 9px;
+    right: 9px;
+    min-height: 34px;
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 999px;
+    padding: 0 12px;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  #panel h2 {
+    font-size: 22px;
+    margin-right: 70px;
+  }
+  #card {
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    width: auto;
+    max-height: 52vh;
+    overflow: auto;
+  }
+  #route {
+    left: 8px;
+    right: 8px;
+    top: auto;
+    bottom: 8px;
+    width: auto;
+    z-index: 7;
+  }
+  #cap {
+    bottom: 140px;
+  }
+  #mini {
+    width: 118px;
+    height: 118px;
+    right: 8px;
+    bottom: 8px;
+  }
+  #credit {
+    right: 134px;
+    bottom: 8px;
+    left: 8px;
+    font-size: 10.5px;
+  }
+  #card.show ~ #credit {
+    display: none;
+  }
+}

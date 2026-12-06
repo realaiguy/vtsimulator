@@ -1,0 +1,25 @@
+// Builds the world. Order matters: geometry is collected first, then merged in campus.js
+import './data.js';
+import './heights.js';
+import './textures.js';
+import './facades.js';
+import './sky.js';
+import './painting.js';
+import './ground.js';
+import './water.js';
+import './materials.js';
+import './geometry.js';
+import './buildings.js';
+import './landmarks/stadium.js';
+import './landmarks/memorial.js';
+import './landmarks/index.js';
+import './campus.js';
+import './structures.js';
+import './collision.js';
+import './trees.js';
+import './lamps.js';
+import './traffic.js';
+import './curbs.js';
+import './grass.js';
+import './ducks.js';
+import './environment.js';
