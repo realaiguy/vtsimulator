@@ -2,9 +2,13 @@
 
 The Virginia Tech campus in 3D, in your browser. Walk, bike, glide or fly around Blacksburg at full scale.
 
+**[Play it now](https://vtsimulator.vercel.app)**
+
+Created by **Syed Sadain Haider**, PhD CS @ VT.
+
 ![Flying over Burruss Hall](docs/fly.jpg)
 
-## Run it
+## Run it yourself
 
 You need Python 3 and an internet connection.
 
@@ -61,6 +65,41 @@ public/
     game/            walking, flying, tour, race, passport
     ui/              menus, map, search, directions, input
 ```
+
+## Contributing
+
+Anyone can contribute, and small fixes are welcome. Some ideas:
+
+- Make a building look more like the real one
+- Add a landmark (see `public/js/world/landmarks/`)
+- Fix a bug, or make the game run faster
+- Improve how it plays on phones
+
+To report a bug or suggest something, [open an issue](https://github.com/realaiguy/vtsimulator/issues). For anything big, please open an issue before you start.
+
+To make a change:
+
+1. [Fork the repo](https://github.com/realaiguy/vtsimulator/fork) and clone your fork:
+
+   ```bash
+   git clone https://github.com/YOUR-USERNAME/vtsimulator.git
+   cd vtsimulator
+   git checkout -b my-change
+   ```
+
+2. Make your change, then [run the game](#run-it-yourself) and try it. Check that the browser console shows no new errors.
+3. If you have Node.js, format the code: `npx prettier@3 --write public/js public/css`
+4. Commit and push:
+
+   ```bash
+   git add .
+   git commit -m "Describe your change"
+   git push -u origin my-change
+   ```
+
+5. [Open a pull request](https://github.com/realaiguy/vtsimulator/compare) saying what you changed and why. If it changes how something looks, add before and after screenshots.
+
+Keep each pull request to one change, and only add images, models or sounds that you made or that are free to reuse.
 
 ## Credits
 
