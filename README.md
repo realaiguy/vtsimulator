@@ -99,7 +99,7 @@ To make a change:
 
 5. [Open a pull request](https://github.com/realaiguy/vtsimulator/compare) saying what you changed and why. If it changes how something looks, add before and after screenshots.
 
-Keep each pull request to one change, and only add images, models or sounds that you made or that are free to reuse.
+Keep each pull request to one change, and only add images, models or sounds that you made or that are free to reuse. Contributions are shared under the project's [MIT License](LICENSE).
 
 ## Credits
 
@@ -107,5 +107,9 @@ Keep each pull request to one change, and only add images, models or sounds that
 - Terrain, building heights and trees from [USGS 3DEP](https://www.usgs.gov/3d-elevation-program)
 - Weather from [Open-Meteo](https://open-meteo.com)
 - "Enter Sandman" streams from Metallica's official video and is not included here
+
+## License
+
+The code is under the [MIT License](LICENSE). The OpenStreetMap data in `public/data/campus.json` stays under the [ODbL](https://opendatacommons.org/licenses/odbl/).
 
 Unofficial. Not affiliated with or endorsed by Virginia Tech.
