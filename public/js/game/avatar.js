@@ -33,6 +33,9 @@ const addGroup = (p, x, y, z) => {
   p.add(g);
   return g;
 };
+export const THIGH = 0.42;
+export const SHIN = 0.4;
+export const CRANK = 0.16;
 export const hero = new THREE.Group();
 
 hero.visible = false;
@@ -82,10 +85,11 @@ export const joints = (() => {
     sh.rotation.z = s * 0.1;
     const hp = addGroup(hips, s * 0.1, 0, 0);
     addMesh(hp, new THREE.CapsuleGeometry(0.092, 0.25, 4, 10), avatarMats.jean, 0, -0.18, 0);
-    const kn = addGroup(hp, 0, -0.42, 0);
+    const kn = addGroup(hp, 0, -THIGH, 0);
     addMesh(kn, new THREE.CapsuleGeometry(0.074, 0.25, 4, 10), avatarMats.jean, 0, -0.17, 0);
-    addMesh(kn, new THREE.BoxGeometry(0.125, 0.1, 0.27), avatarMats.shoe, 0, -0.44, -0.05);
-    return { sh, el, hp, kn };
+    const ft = addGroup(kn, 0, -SHIN, 0);
+    addMesh(ft, new THREE.BoxGeometry(0.125, 0.1, 0.27), avatarMats.shoe, 0, -0.04, -0.05);
+    return { side: s, sh, el, hp, kn, ft };
   };
   return { tr, head, R: limb(1), L: limb(-1) };
 })();
@@ -131,9 +135,9 @@ tube(bikeIn, [-0.27, 1.04, -0.3], [0.27, 1.04, -0.3], 0.018, avatarMats.dark);
 tube(bikeIn, [0, 0.96, -0.36], [0, 1.04, -0.32], 0.018, avatarMats.dark);
 addMesh(bikeIn, new THREE.BoxGeometry(0.15, 0.06, 0.27), avatarMats.dark, 0, 0.92, 0.24);
 addMesh(bikeIn, new THREE.BoxGeometry(0.34, 0.2, 0.22), avatarMats.pack, 0, 0.88, -0.56);
-[-1, 1].forEach(s => {
-  tube(crank, [s * 0.07, 0, 0], [s * 0.09, s * 0.16, 0], 0.012, avatarMats.rim);
-  return addMesh(crank, new THREE.BoxGeometry(0.1, 0.025, 0.08), avatarMats.dark, s * 0.13, s * 0.16, 0);
+export const pedals = [-1, 1].map(s => {
+  tube(crank, [s * 0.04, 0, 0], [s * 0.04, s * CRANK, 0], 0.012, avatarMats.rim);
+  return addMesh(crank, new THREE.BoxGeometry(0.1, 0.025, 0.08), avatarMats.dark, s * 0.1, s * CRANK, 0);
 });
 
 export const wing = new THREE.Group();

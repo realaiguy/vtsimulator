@@ -7,7 +7,22 @@ import { camera, requestDraw } from '../core/renderer.js';
 import { ride, walk } from './player-state.js';
 import { canWalk, floorAt, freeSpot, groundY, roofAt } from './surfaces.js';
 import { setMode, showModes } from './modes.js';
-import { bike, bikeIn, blob, body, crank, hero, hips, joints, wheels, wing } from './avatar.js';
+import {
+  CRANK,
+  SHIN,
+  THIGH,
+  bike,
+  bikeIn,
+  blob,
+  body,
+  crank,
+  hero,
+  hips,
+  joints,
+  pedals,
+  wheels,
+  wing,
+} from './avatar.js';
 import { playSound } from './sound.js';
 
 export function teleport(x, z, drop) {
@@ -88,13 +103,19 @@ export function stepWalk(dt) {
   if (walk.y == null || !Number.isFinite(walk.y)) {
     walk.y = groundY(walk.x, walk.z, -1e9);
   }
-  const want = walk.yaw + Math.atan2(s, f);
+  const braking = ride.on && f < -0.2;
+  const want = braking ? walk.face + s * 1.2 : walk.yaw + Math.atan2(s, f);
   const veh = ride.on || walk.glide;
   const top = ride.on ? (run ? 14 : 9) : walk.glide ? (run ? 17 : 12) : run ? 7.8 : 3.8;
   const goal = walk.glide ? Math.max(6, top * len) : top * len;
-  walk.sp += (goal - walk.sp) * Math.min(1, dt * (veh ? (len ? 1.5 : 1.1) : 9));
-  if (walk.sp < 0.03) {
-    walk.sp = 0;
+  if (braking) {
+    // Stop first, then roll back slowly
+    walk.sp = walk.sp > 0 ? Math.max(0, walk.sp - 11 * dt) : Math.max(-1.6, walk.sp - 1.5 * dt);
+  } else {
+    walk.sp += (goal - walk.sp) * Math.min(1, dt * (veh ? (len ? 1.5 : 1.1) : 9));
+    if (Math.abs(walk.sp) < 0.03) {
+      walk.sp = 0;
+    }
   }
   if (len > 0.05) {
     const d = Math.atan2(Math.sin(want - walk.face), Math.cos(want - walk.face));
@@ -110,7 +131,7 @@ export function stepWalk(dt) {
   } else {
     walk.turn = (walk.turn || 0) * 0.9;
   }
-  if (walk.sp > 0) {
+  if (walk.sp !== 0) {
     const dx = Math.sin(walk.face) * walk.sp * dt;
     const dz = -Math.cos(walk.face) * walk.sp * dt;
     let hit = 0;
@@ -151,7 +172,7 @@ export function stepWalk(dt) {
   } else {
     walk.y += (gy - walk.y) * Math.min(1, dt * 16);
   }
-  poseHero(dt, now);
+  poseHero(dt, now, len > 0.05 && !braking);
 
   const fx = Math.sin(walk.yaw);
   const fz = -Math.cos(walk.yaw);
@@ -190,7 +211,21 @@ export function stepWalk(dt) {
   state.camSnap = false;
 }
 
-function poseHero(dt, now) {
+let cadence = 0;
+
+// Bends the leg so the ball of the foot stays on its pedal
+function placeFoot(leg) {
+  const y = crank.position.y + leg.side * CRANK * Math.cos(walk.ph) + 0.1 - hips.position.y;
+  const z = crank.position.z - leg.side * CRANK * Math.sin(walk.ph) + 0.1 - hips.position.z;
+  const d = Math.min(Math.hypot(y, z), THIGH + SHIN - 0.001);
+  const hip = Math.acos((THIGH * THIGH + d * d - SHIN * SHIN) / (2 * THIGH * d));
+  const knee = Math.acos((THIGH * THIGH + SHIN * SHIN - d * d) / (2 * THIGH * SHIN));
+  leg.hp.rotation.x = Math.atan2(-z, -y) + hip;
+  leg.kn.rotation.x = knee - Math.PI;
+  leg.ft.rotation.x = -leg.hp.rotation.x - leg.kn.rotation.x;
+}
+
+function poseHero(dt, now, pedalling) {
   const v = walk.sp;
   const P = joints;
   const show = walk.third;
@@ -207,22 +242,22 @@ function poseHero(dt, now) {
   hips.position.set(0, 0.92, 0);
   bike.visible = ride.on || ride.x != null;
   if (ride.on) {
-    walk.ph += dt * v * 0.75;
+    cadence += ((pedalling ? v * 0.75 : 0) - cadence) * Math.min(1, dt * 8);
+    walk.ph += dt * cadence;
     body.rotation.z = Math.max(-0.32, Math.min(0.32, -(walk.turn || 0) * 0.14));
     hips.position.set(0, 1.0, 0.22);
     to(P.tr, 'x', -0.38);
+    to(P.tr, 'y', 0);
     to(P.head, 'x', 0.3);
-    for (const [l, o] of [
-      [L, 0],
-      [Rr, Math.PI],
-    ]) {
-      const a = walk.ph + o;
-      l.hp.rotation.x = 1.0 + Math.sin(a) * 0.42;
-      l.kn.rotation.x = -1.25 + Math.cos(a + 0.6) * 0.42;
+    for (const l of [L, Rr]) {
+      placeFoot(l);
       to(l.sh, 'x', 1.15);
       to(l.el, 'x', 0.12);
     }
     crank.rotation.x = -walk.ph;
+    for (const p of pedals) {
+      p.rotation.x = walk.ph;
+    }
     for (const w of wheels) {
       w.rotation.x -= (v * dt) / 0.35;
     }
@@ -230,6 +265,9 @@ function poseHero(dt, now) {
     bike.rotation.y = -walk.face;
     bikeIn.rotation.z = body.rotation.z;
   } else {
+    cadence = 0;
+    to(L.ft, 'x', 0);
+    to(Rr.ft, 'x', 0);
     body.rotation.z = walk.glide ? Math.max(-0.4, Math.min(0.4, -(walk.turn || 0) * 0.2)) : 0;
     if (ride.x != null) {
       bike.position.set(ride.x, floorAt(ride.x, ride.z), ride.z);
