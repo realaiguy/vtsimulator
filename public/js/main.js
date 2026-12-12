@@ -36,6 +36,7 @@ import { selectedTag, tags } from './ui/card.js';
 import { routeMesh, routeUniforms } from './ui/directions.js';
 import { stepTour, stopTour } from './game/tour.js';
 import './ui/share.js';
+import './ui/feedback.js';
 import { drawMini } from './ui/minimap.js';
 import { updateHud } from './ui/hud.js';
 import './ui/map.js';
